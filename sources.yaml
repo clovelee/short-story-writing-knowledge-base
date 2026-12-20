@@ -1,0 +1,12 @@
+# 学习信号源：只写你真的会看的，3–5 个足够。
+# type: rss 或 html。html 只抓标题和正文前 1200 字。
+sources:
+  - name: 番茄短故事公告
+    url: https://fanqienovel.com/welfare
+    type: html
+  - name: 知乎盐选创作中心
+    url: https://www.zhihu.com/creator
+    type: html
+  # - name: 某作者 RSS
+  #   url: https://example.com/feed.xml
+  #   type: rss

@@ -1,0 +1,152 @@
+# story_state.schema.yaml
+# ─────────────────────────────────────────────────────────────
+# 用途：单篇短故事从立项到定稿的唯一事实来源（single source of truth）
+# 何时建：S1 选题通过后
+# 何时读：每次开写前（必读 locked / characters / facts / used_tropes / style_anchor）
+# 何时写：每次写完一场戏后（追加 progress / open_items / used_tropes）
+# 冲突：与前文冲突以本文件为准；与用户明确指令冲突以用户为准，并记 changelog
+# 只服务单篇或同系列短故事；写长篇请另建结构
+# ─────────────────────────────────────────────────────────────
+
+meta:
+  project_id: ""                  # 例：SALT-2026-001
+  title: ""                       # 最终标题
+  platform: "zhihu_salt"          # zhihu_salt | fanqie | qimao | other
+  mode: "single"                  # single | series（同世界观多篇）
+  created: ""
+  updated: ""
+  revision: 1
+
+locked:                           # 锁定参数：写入后不随手改，改必须记 changelog
+  genre: ""                       # 现实世情 | 现言甜虐 | 古言宅斗 | 脑洞 | 悬疑 | 历史玄幻 | 衍生
+  subgenre: ""                    # 例：追妻火葬场 / 嫡庶宅斗 / 规则怪谈
+  length_target: 12000            # 目标字数
+  length_min: 10000               # 平台门槛
+  pov: "first_person"             # first_person（默认，不得中途切换）
+  audience: "female"              # female | male | general
+  ending_type: ""                # 爽透 | 救赎 | 甜到尾 | 余味
+  tone: ""                        # 例：冷、克制、带一点黑色幽默
+  rating: "general"               # general | teen+（不设更高分级）
+  main_card_at: 3500              # 主卡点字数位置
+  reversal_layers: 2              # 1 | 2
+  constraints: []                 # 例：不写死亡结局 / 必须 HE / 不出现方言
+  assumptions: []                 # 向用户声明过的默认值
+
+logline: ""                       # 一句话主线：【谁】想要【什么】，被【谁/什么】挡，代价是【什么】
+
+characters:
+  - id: "A"
+    name: "【女主】"
+    role: "protagonist"
+    age: ""
+    job: ""                       # 必须有具体职业或技能
+    want: ""                      # 她要什么（必须能被行动证明）
+    bottom_line: ""               # 一个绝不让步的东西
+    flaw: ""                      # 缺陷，必须同时是高潮的解法
+    misjudgment: ""               # 她一开始判断错的一件事
+    voice: ""                     # 句长、口头语、回避的话题
+    tics: []                      # 标志性细节，每次出场至少用一次
+    forbidden: []                 # 禁止表现：绝不能出现的行为/说法（防人设崩）
+    facts: []                     # 硬事实：伤处、忌口、称谓、年龄
+
+  - id: "B"
+    name: "【男主】"
+    role: "love_interest"
+    want: ""
+    bottom_line: ""
+    flaw: ""
+    voice: ""
+    forbidden: []
+    facts: []
+
+  - id: "V"
+    name: "【反派A】"
+    role: "antagonist"
+    resource: ""                  # 他靠什么活着：位置、名声、钱、婚事
+    want: ""
+    escalation:                   # 三次升级，每次写事件与代价
+      - step: 1
+        act: ""                   # 小恶
+        cost_to_her: ""
+      - step: 2
+        act: ""                   # 越界
+        cost_to_her: ""
+      - step: 3
+        act: ""                   # 致命
+        cost_to_her: ""
+    exit: ""                      # 被规则反噬 | 被自己手段反噬 | 被主角让渡选择
+    forbidden: []                 # 例：不得突然良心发现 / 不得无理由留手
+
+relations:
+  - pair: "A-B"
+    type: "对抗型 | 共生型 | 救赎型"
+    conflict: ""                  # 核心矛盾一句话
+    debt: ""                      # 谁欠谁（甜虐文必填）
+    stage: ""                     # 当前阶段：靠近 / 受阻 / 误解 / 代价显现
+    blocks: []                    # 已用过的拦截手段（防重复用同一招）
+
+beats:                            # 分场表：写一场填一场
+  - n: 1
+    at: 300                       # 起始字数
+    scene: ""                     # 地点 + 在场人
+    goal: ""                      # 这场要完成什么
+    obstacle: ""                  # 阻碍（不得为空）
+    turn: ""                      # 处境改变了什么
+    hook: ""                      # 结尾钩子类型
+    status: "planned"             # planned | drafted | revised | cut
+
+progress:
+  words_done: 0
+  current_scene: 1
+  plan: []                        # 四段式节点：10%/30%/40%/20% 对应字数与事件
+  done:
+    - n: 1
+      goal: ""
+      result: ""
+      status: "draft"             # draft | done | revised
+  card_done: false                # 主卡点是否已写
+  ending_written: false           # 最后 300 字是否先写
+
+open_items:                       # 伏笔 / 未决问题：开了必须记，收了要标
+  - id: "F01"
+    planted_at: 1200              # 埋在第几字
+    content: ""                   # 例：她从不喝加糖的咖啡
+    pay_off_at: 9000              # 计划回收位置
+    status: "open"                # open | closed | dropped
+
+used_tropes:                      # 已用桥段：防同一招用两次
+  - trope: ""                     # 例：当众对账 / 假孕 / 换嫁 / 录音反杀
+    where: ""
+    note: ""
+
+facts:                            # 硬事实表：不一致即错
+  - key: "称谓"
+    value: ""
+  - key: "伤处"
+    value: ""
+  - key: "时间线起点"
+    value: ""
+  - key: "天气/季节"
+    value: ""
+
+style_anchor:                     # 风格锚：防语气漂移
+  sample: ""                      # 一段 150–250 字的定稿样例，开写前读一遍
+  habit: ""                       # 例：每段不超过 4 行；对话一人一段；不用形容词收尾
+  sentence_rhythm: ""             # 例：短句为主，每 3–4 句插一个长句
+  banned_words: [仿佛, 似乎, 命运, 宿命, 灵魂, 救赎, 心口一紧, 鼻头一酸]
+
+checks:                           # 自检历史：防无限打磨
+  rubric_history:
+    - round: 1
+      score: 0
+      veto: false                 # Q20 或 Q15 是否触发
+      fixes: []                   # 只记改了什么，不记分析
+    - round: 2
+      score: 0
+      veto: false
+      fixes: []
+
+changelog:
+  - date: ""
+    change: ""
+    reason: ""
